@@ -596,6 +596,8 @@ def _fallback_png():
 
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry_png_b64.txt")
     with open(p, "r", encoding="ascii") as f:
+        # entry_png_b64.txt ships as one single line; b64decode also
+        # tolerates wrapped lines, so either layout decodes identically.
         return base64.b64decode(f.read())
 
 
